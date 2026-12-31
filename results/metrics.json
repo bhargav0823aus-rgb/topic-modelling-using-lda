@@ -1,0 +1,573 @@
+{
+  "articles": 20000,
+  "words": 382277,
+  "vocabulary": 6344,
+  "topics": 12,
+  "rounds": 300,
+  "train_seconds": 75.7,
+  "sklearn_seconds": 115.5,
+  "coherence": {
+    "random common words": -0.5474,
+    "this LDA": 0.1012,
+    "scikit-learn's LDA": 0.0615
+  },
+  "coherence_by_number_of_topics": {
+    "4": [
+      0.1633,
+      0.1393
+    ],
+    "8": [
+      0.0959,
+      0.1505
+    ],
+    "12": [
+      0.1118,
+      0.0839
+    ],
+    "20": [
+      0.1306,
+      0.1496
+    ],
+    "30": [
+      0.1506,
+      0.115
+    ]
+  },
+  "exact_or_fast": {
+    "articles": 1500,
+    "rounds": 60,
+    "one word at a time": {
+      "fit": [
+        -6.978,
+        -7.015
+      ],
+      "seconds": 30.3
+    },
+    "many words at once": {
+      "fit": [
+        -6.956,
+        -6.979
+      ],
+      "seconds": 2.0
+    }
+  },
+  "fit_by_round": [
+    [
+      25,
+      -7.3774
+    ],
+    [
+      50,
+      -7.2512
+    ],
+    [
+      75,
+      -7.2064
+    ],
+    [
+      100,
+      -7.1881
+    ],
+    [
+      125,
+      -7.1798
+    ],
+    [
+      150,
+      -7.1731
+    ],
+    [
+      175,
+      -7.1689
+    ],
+    [
+      200,
+      -7.1657
+    ],
+    [
+      225,
+      -7.1627
+    ],
+    [
+      250,
+      -7.1615
+    ],
+    [
+      275,
+      -7.1605
+    ],
+    [
+      300,
+      -7.1594
+    ]
+  ],
+  "section_from_main_topic": {
+    "new_articles": 7600,
+    "right": 0.8099,
+    "chance": 0.25,
+    "by_section": {
+      "World": 0.8484,
+      "Sports": 0.9405,
+      "Business": 0.7226,
+      "Sci/Tech": 0.7279
+    }
+  },
+  "topics_found": [
+    {
+      "words": [
+        "china",
+        "japan",
+        "hurricane",
+        "people",
+        "north",
+        "russian",
+        "state",
+        "russia",
+        "school",
+        "florida",
+        "coast",
+        "ivan"
+      ],
+      "weights": [
+        0.0231,
+        0.0135,
+        0.0126,
+        0.0116,
+        0.01,
+        0.0096,
+        0.0092,
+        0.0086,
+        0.0085,
+        0.0081,
+        0.0079,
+        0.0069
+      ],
+      "share_of_words": 0.054,
+      "coherence": -0.047,
+      "articles_by_section": [
+        0.614,
+        0.035,
+        0.14,
+        0.211
+      ]
+    },
+    {
+      "words": [
+        "space",
+        "nasa",
+        "apple",
+        "game",
+        "music",
+        "ipod",
+        "sony",
+        "launch",
+        "video",
+        "scientists",
+        "computer",
+        "dvd"
+      ],
+      "weights": [
+        0.0186,
+        0.0109,
+        0.0107,
+        0.0093,
+        0.0075,
+        0.0061,
+        0.0057,
+        0.0056,
+        0.0055,
+        0.0054,
+        0.0053,
+        0.0049
+      ],
+      "share_of_words": 0.062,
+      "coherence": -0.126,
+      "articles_by_section": [
+        0.056,
+        0.064,
+        0.109,
+        0.772
+      ]
+    },
+    {
+      "words": [
+        "iraq",
+        "british",
+        "arafat",
+        "hostage",
+        "former",
+        "minister",
+        "court",
+        "iraqi",
+        "group",
+        "prime",
+        "trial",
+        "leader"
+      ],
+      "weights": [
+        0.022,
+        0.0117,
+        0.0083,
+        0.0083,
+        0.0082,
+        0.008,
+        0.0078,
+        0.0073,
+        0.0069,
+        0.0064,
+        0.0061,
+        0.0058
+      ],
+      "share_of_words": 0.063,
+      "coherence": 0.084,
+      "articles_by_section": [
+        0.832,
+        0.059,
+        0.056,
+        0.052
+      ]
+    },
+    {
+      "words": [
+        "microsoft",
+        "software",
+        "search",
+        "ibm",
+        "web",
+        "security",
+        "windows",
+        "google",
+        "company",
+        "internet",
+        "service",
+        "intel"
+      ],
+      "weights": [
+        0.0222,
+        0.0166,
+        0.0121,
+        0.0119,
+        0.0106,
+        0.0106,
+        0.0089,
+        0.0085,
+        0.008,
+        0.0078,
+        0.0074,
+        0.0074
+      ],
+      "share_of_words": 0.096,
+      "coherence": 0.178,
+      "articles_by_section": [
+        0.009,
+        0.004,
+        0.095,
+        0.892
+      ]
+    },
+    {
+      "words": [
+        "chief",
+        "company",
+        "executive",
+        "million",
+        "pay",
+        "deal",
+        "plan",
+        "former",
+        "tax",
+        "washington",
+        "air",
+        "airlines"
+      ],
+      "weights": [
+        0.014,
+        0.0107,
+        0.0106,
+        0.0106,
+        0.0072,
+        0.007,
+        0.0066,
+        0.0065,
+        0.0057,
+        0.0057,
+        0.0056,
+        0.0055
+      ],
+      "share_of_words": 0.081,
+      "coherence": 0.091,
+      "articles_by_section": [
+        0.097,
+        0.047,
+        0.765,
+        0.091
+      ]
+    },
+    {
+      "words": [
+        "killed",
+        "people",
+        "police",
+        "baghdad",
+        "iraq",
+        "city",
+        "israeli",
+        "gaza",
+        "iraqi",
+        "bomb",
+        "least",
+        "car"
+      ],
+      "weights": [
+        0.0212,
+        0.0159,
+        0.0149,
+        0.0144,
+        0.0135,
+        0.0133,
+        0.0116,
+        0.0114,
+        0.0113,
+        0.0111,
+        0.0108,
+        0.0108
+      ],
+      "share_of_words": 0.06,
+      "coherence": 0.17,
+      "articles_by_section": [
+        0.948,
+        0.025,
+        0.008,
+        0.019
+      ]
+    },
+    {
+      "words": [
+        "oil",
+        "prices",
+        "dollar",
+        "growth",
+        "record",
+        "york",
+        "economy",
+        "market",
+        "percent",
+        "high",
+        "report",
+        "economic"
+      ],
+      "weights": [
+        0.0355,
+        0.0246,
+        0.0106,
+        0.009,
+        0.0088,
+        0.0085,
+        0.0082,
+        0.0082,
+        0.0079,
+        0.0074,
+        0.0072,
+        0.0069
+      ],
+      "share_of_words": 0.082,
+      "coherence": 0.202,
+      "articles_by_section": [
+        0.084,
+        0.009,
+        0.824,
+        0.083
+      ]
+    },
+    {
+      "words": [
+        "profit",
+        "percent",
+        "sales",
+        "quarter",
+        "company",
+        "billion",
+        "million",
+        "third",
+        "shares",
+        "earnings",
+        "largest",
+        "york"
+      ],
+      "weights": [
+        0.0181,
+        0.0162,
+        0.0161,
+        0.0157,
+        0.0153,
+        0.0126,
+        0.0124,
+        0.0119,
+        0.0115,
+        0.0108,
+        0.0104,
+        0.0104
+      ],
+      "share_of_words": 0.076,
+      "coherence": 0.24,
+      "articles_by_section": [
+        0.023,
+        0.013,
+        0.859,
+        0.105
+      ]
+    },
+    {
+      "words": [
+        "president",
+        "bush",
+        "minister",
+        "election",
+        "talks",
+        "nuclear",
+        "united",
+        "iran",
+        "prime",
+        "war",
+        "peace",
+        "government"
+      ],
+      "weights": [
+        0.0214,
+        0.0153,
+        0.0104,
+        0.0103,
+        0.0102,
+        0.0092,
+        0.0084,
+        0.0083,
+        0.0076,
+        0.0072,
+        0.0068,
+        0.0067
+      ],
+      "share_of_words": 0.101,
+      "coherence": 0.134,
+      "articles_by_section": [
+        0.822,
+        0.037,
+        0.071,
+        0.07
+      ]
+    },
+    {
+      "words": [
+        "olympic",
+        "drug",
+        "world",
+        "athens",
+        "may",
+        "gold",
+        "test",
+        "like",
+        "australia",
+        "good",
+        "way",
+        "study"
+      ],
+      "weights": [
+        0.0078,
+        0.0077,
+        0.0075,
+        0.0074,
+        0.0073,
+        0.0067,
+        0.0057,
+        0.0049,
+        0.0048,
+        0.0044,
+        0.0043,
+        0.0041
+      ],
+      "share_of_words": 0.095,
+      "coherence": 0.071,
+      "articles_by_section": [
+        0.128,
+        0.456,
+        0.142,
+        0.274
+      ]
+    },
+    {
+      "words": [
+        "mobile",
+        "phone",
+        "wireless",
+        "internet",
+        "court",
+        "peoplesoft",
+        "oracle",
+        "music",
+        "company",
+        "service",
+        "deal",
+        "software"
+      ],
+      "weights": [
+        0.0163,
+        0.0154,
+        0.0143,
+        0.0142,
+        0.0123,
+        0.0117,
+        0.0115,
+        0.0092,
+        0.0086,
+        0.0083,
+        0.0078,
+        0.0078
+      ],
+      "share_of_words": 0.063,
+      "coherence": 0.057,
+      "articles_by_section": [
+        0.037,
+        0.015,
+        0.323,
+        0.624
+      ]
+    },
+    {
+      "words": [
+        "game",
+        "win",
+        "season",
+        "night",
+        "league",
+        "cup",
+        "team",
+        "victory",
+        "lead",
+        "world",
+        "coach",
+        "red"
+      ],
+      "weights": [
+        0.0108,
+        0.0101,
+        0.0094,
+        0.0083,
+        0.0082,
+        0.008,
+        0.0078,
+        0.0076,
+        0.0063,
+        0.0062,
+        0.006,
+        0.0049
+      ],
+      "share_of_words": 0.167,
+      "coherence": 0.162,
+      "articles_by_section": [
+        0.025,
+        0.959,
+        0.009,
+        0.007
+      ]
+    }
+  ]
+}
