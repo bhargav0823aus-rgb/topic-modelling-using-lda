@@ -69,6 +69,12 @@ It is easy to look at a list of words and see a pattern that is not there. So he
 - **It ignores word order.** *Dog bites man* and *man bites dog* are the same to it.
 - **The world has moved on.** The articles are from around 2004, which is why Arafat and PeopleSoft appear.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 22 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash

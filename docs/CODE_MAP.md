@@ -1,0 +1,87 @@
+# Code map: What Is This About?
+
+Every file, class, method and function in this project: what it does, and why it is there.
+
+![Code map](code-map.png)
+
+Each box is a file. Orange boxes are the ones you run. An arrow from A to B means that A uses something from B.
+
+## Files
+
+| File | What it is for | Uses |
+|---|---|---|
+| [data.py](../src/topicfinder/data.py) | Cleans the news articles. | nothing else here |
+| [lda.py](../src/topicfinder/lda.py) | The topic model. | nothing else here |
+| [evaluate.py](../src/topicfinder/evaluate.py) | Checks the topics in ways that need no opinion. | [data.py](#datapy), [lda.py](#ldapy) |
+| [plots.py](../src/topicfinder/plots.py) | Draws the topics and the checks. | [data.py](#datapy) |
+| [download.py](../download.py) | Fetches the public data this project uses. | nothing else here |
+
+## data.py
+
+Cleans the news articles.
+
+| Name | What it does | Why it is there | Used by |
+|---|---|---|---|
+| [`words()`](../src/topicfinder/data.py#L19) | Turns an article into plain words, without very common ones | Words such as "the" and "Monday" say nothing about a topic | `coloured` in plots.py, `load` |
+| [`load()`](../src/topicfinder/data.py#L24) | Reads the articles and their news sections | The sections are used only for checking, never for learning | `main` in evaluate.py |
+| [`make_vocab()`](../src/topicfinder/data.py#L29) | Drops words that are very rare or turn up everywhere | Neither kind helps to tell topics apart | `main` in evaluate.py |
+
+## lda.py
+
+The topic model.
+
+| Name | What it does | Why it is there | Used by |
+|---|---|---|---|
+| [`class LDA`](../src/topicfinder/lda.py#L15) | Finds topics by guessing, then improving every guess again and again | The main class of this project | `exact_or_fast` in evaluate.py, `main` in evaluate.py, `try_size` in evaluate.py |
+| [`.__init__()`](../src/topicfinder/lda.py#L16) | Sets the number of topics and how focused they should be | Small values mean few topics per article |  |
+| [`._start()`](../src/topicfinder/lda.py#L20) | Gives every word a random topic and counts everything | The starting point, before any learning |  |
+| [`.fit()`](../src/topicfinder/lda.py#L31) | Repeats many rounds of improvement | Order appears slowly out of the noise |  |
+| [`.round_exact()`](../src/topicfinder/lda.py#L44) | Moves one word at a time | The textbook method: slow, but easy to follow |  |
+| [`.round_fast()`](../src/topicfinder/lda.py#L59) | Moves one word from every article at once | About 15 times faster, with the same quality |  |
+| [`._count()`](../src/topicfinder/lda.py#L75) | Adds or removes a group of words from the counts | The counts must always match the current topics |  |
+| [`.words_given_topic()`](../src/topicfinder/lda.py#L80) | Gives the chance of each word in each topic | Used to list a topic's top words |  |
+| [`.topics_given_doc()`](../src/topicfinder/lda.py#L84) | Gives the mix of topics in each article | Used to find an article's main topic |  |
+| [`.fit_score()`](../src/topicfinder/lda.py#L88) | Measures how well the topics explain the text | Shows whether the rounds still help |  |
+| [`.read()`](../src/topicfinder/lda.py#L92) | Works out the topics of new articles | The topics themselves stay fixed |  |
+
+## evaluate.py
+
+Checks the topics in ways that need no opinion.
+
+| Name | What it does | Why it is there | Used by |
+|---|---|---|---|
+| [`coherence()`](../src/topicfinder/evaluate.py#L15) | Measures whether a topic's top words appear together in other articles | Our eyes find patterns even where there are none | `main` |
+| [`table()`](../src/topicfinder/evaluate.py#L33) | Marks which words each article contains | A quick way to count words that appear together | `main` |
+| [`try_size()`](../src/topicfinder/evaluate.py#L40) | Trains a model with a given number of topics | Run in parallel for several sizes | `main` |
+| [`exact_or_fast()`](../src/topicfinder/evaluate.py#L45) | Compares the two kinds of round | Checks that the fast one is not worse | `main` |
+| [`main()`](../src/topicfinder/evaluate.py#L55) | Trains the model and runs every check | Produces the numbers in the README | you, from the command line |
+
+## plots.py
+
+Draws the topics and the checks.
+
+| Name | What it does | Why it is there | Used by |
+|---|---|---|---|
+| [`coloured()`](../src/topicfinder/plots.py#L22) | Colours each word of a text by its topic | Shows at a glance what the model does | `main` |
+| [`main()`](../src/topicfinder/plots.py#L50) | Draws all the pictures | Produces the pictures in the README | you, from the command line |
+
+## download.py
+
+Fetches the public data this project uses.
+
+| Name | What it does | Why it is there | Used by |
+|---|---|---|---|
+| [`main()`](../download.py#L13) | Downloads each file once, and stops if a file is larger than expected | The data belongs to others, so it is fetched from them and not stored here | you, from the command line |
+
+## Tests
+
+Each test checks one promise that the code makes.
+
+**[test_topicfinder.py](../tests/test_topicfinder.py)**
+
+- Finds the hidden themes
+- Counts always match the labels
+- The fit improves
+- Reads new articles
+- Coherence
+- Cleaning
