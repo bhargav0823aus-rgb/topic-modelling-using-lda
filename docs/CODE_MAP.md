@@ -34,14 +34,14 @@ The topic model.
 | [`class LDA`](../src/topicfinder/lda.py#L15) | Finds topics by guessing, then improving every guess again and again | The main class of this project | `exact_or_fast` in evaluate.py, `main` in evaluate.py, `try_size` in evaluate.py |
 | [`.__init__()`](../src/topicfinder/lda.py#L16) | Sets the number of topics and how focused they should be | Small values mean few topics per article | runs when you create one |
 | [`._start()`](../src/topicfinder/lda.py#L20) | Gives every word a random topic and counts everything | The starting point, before any learning | `.fit()` |
-| [`.fit()`](../src/topicfinder/lda.py#L31) | Repeats many rounds of improvement | Order appears slowly out of the noise | any code that has one |
+| [`.fit()`](../src/topicfinder/lda.py#L31) | Repeats many rounds of improvement | Order appears slowly out of the noise | `exact_or_fast` in evaluate.py, `main` in evaluate.py, `try_size` in evaluate.py |
 | [`.round_exact()`](../src/topicfinder/lda.py#L44) | Moves one word at a time | The textbook method: slow, but easy to follow | `.fit()` |
 | [`.round_fast()`](../src/topicfinder/lda.py#L59) | Moves one word from every article at once | About 15 times faster, with the same quality | `.fit()` |
 | [`._count()`](../src/topicfinder/lda.py#L75) | Adds or removes a group of words from the counts | The counts must always match the current topics | `.round_fast()` |
-| [`.words_given_topic()`](../src/topicfinder/lda.py#L80) | Gives the chance of each word in each topic | Used to list a topic's top words | `.fit_score()`, `.read()` |
-| [`.topics_given_doc()`](../src/topicfinder/lda.py#L84) | Gives the mix of topics in each article | Used to find an article's main topic | `.fit_score()` |
-| [`.fit_score()`](../src/topicfinder/lda.py#L88) | Measures how well the topics explain the text | Shows whether the rounds still help | `.fit()` |
-| [`.read()`](../src/topicfinder/lda.py#L92) | Works out the topics of new articles | The topics themselves stay fixed | any code that has one |
+| [`.words_given_topic()`](../src/topicfinder/lda.py#L80) | Gives the chance of each word in each topic | Used to list a topic's top words | `.fit_score()`, `.read()`, `main` in evaluate.py, `try_size` in evaluate.py and 1 more |
+| [`.topics_given_doc()`](../src/topicfinder/lda.py#L84) | Gives the mix of topics in each article | Used to find an article's main topic | `.fit_score()`, `main` in evaluate.py |
+| [`.fit_score()`](../src/topicfinder/lda.py#L88) | Measures how well the topics explain the text | Shows whether the rounds still help | `.fit()`, `exact_or_fast` in evaluate.py |
+| [`.read()`](../src/topicfinder/lda.py#L92) | Works out the topics of new articles | The topics themselves stay fixed | `main` in evaluate.py |
 
 ## evaluate.py
 
