@@ -63,7 +63,7 @@ Draws the topics and the checks.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`coloured()`](../src/topicfinder/plots.py#L22) | Colours each word of a text by its topic | Shows at a glance what the model does | `main` |
-| [`main()`](../src/topicfinder/plots.py#L50) | Draws all the pictures | Produces the pictures in the README | you, from the command line |
+| [`main()`](../src/topicfinder/plots.py#L50) | Draws the coloured text, the topics and the two checks | Produces the pictures in the README | you, from the command line |
 
 ## download.py
 
