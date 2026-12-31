@@ -4,7 +4,6 @@ Every file, class, method and function in this project: what it does, and why it
 
 ![Code map](code-map.png)
 
-Each box is a file. Orange boxes are the ones you run. An arrow from A to B means that A uses something from B.
 
 ## Files
 
