@@ -1,5 +1,5 @@
 [project]
-name = "what-is-this-about"
+name = "topic-modelling-using-lda"
 version = "0.1.0"
 description = "Finds the themes in a pile of news with LDA topic modelling, written from scratch"
 requires-python = ">=3.10"
